@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6a3f12">
+<title>Bragging Rights: Free Game Night Win Tracker</title>
+<meta name="author" content="Astrobytes">
+<meta name="description" content="Track who wins every board game and card game you play, for good. Everything is saved in your own Google Sheet, and your whole group can add to it.">
+<link rel="canonical" href="https://astro-bytes.github.io/bragging-rights/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bragging Rights", "url": "https://astro-bytes.github.io/bragging-rights/", "description": "Track who wins every board game and card game you play, for good. Everything is saved in your own Google Sheet, and your whole group can add to it.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Astrobytes"}}</script>
+<meta property="og:url" content="https://astro-bytes.github.io/bragging-rights/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bragging Rights">
+<meta property="og:title" content="Bragging Rights">
+<meta property="og:description" content="Track who wins every board game and card game you play, for good. Everything is saved in your own Google Sheet, and your whole group can add to it.">
+<meta property="og:image" content="https://astro-bytes.github.io/bragging-rights/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A gold trophy beside the words Bragging Rights">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bragging Rights">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="signBar" class="strip" hidden><span id="signText" role="status"></span><button id="signAgain">Sign in</button></div>
+<div id="demoBar" class="strip" hidden>Demo. Nothing here is saved.</div>
+<main>
+  <section id="home">
+    <h1>Bragging Rights</h1>
+    <p>Track who wins every game you play, for good.</p>
+    <div id="invited" class="card" hidden><b>You're invited to a group</b><p>Sign in with the Google account that was invited. Then pick the shared sheet, and you're in.</p></div>
+    <button id="signIn"><img src="https://developers.google.com/identity/images/g-logo.png" width="20" height="20" alt="" onerror="this.remove()">Sign in with Google</button>
+    <p id="soon" style="margin:8px 0 0;text-align:center" hidden>Sign-in is coming soon. Try the demo for now.</p>
+    <button id="tryDemo" class="dark">Try the demo</button>
+    <div class="card"><b>Your wins stay yours</b><p>Everything is saved in a Google Sheet in your own Drive. This app can only open the sheets you use with it.</p></div>
+    <button class="line openHelp" style="--icon:none">
+      <span>How it works</span><span class="mark">+</span></button>
+    <details class="about">
+      <summary>About Bragging Rights</summary>
+      <div>
+      <p>Bragging Rights is a free win tracker for board games, card games and anything else your group plays. It's made for games without points, like Catan, where all that matters is who won.</p>
+      <h2>What it keeps track of</h2>
+      <ul><li>Who won and who played, with 2nd and 3rd if you want them.</li><li>Win rates, streaks and the current champ of each game.</li><li>Team games, and games where you all win or lose together.</li></ul>
+      <h2>Where it's saved</h2>
+      <ul><li>In a Google Sheet you own, with a tab for each game.</li><li>Share it, and your whole group can add wins.</li><li>There's no app to install.</li></ul>
+      </div>
+    </details>
+    <footer>
+      <a class="coffee" href="https://buymeacoffee.com/astrobytes" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2.5M12.5 3v2.5"/></svg>Buy me a coffee</a>
+      <p>Made by Astrobytes</p>
+      <p>Not affiliated with Google or the makers of any game.</p>
+      <p>&copy; 2026 Astrobytes. All rights reserved.</p>
+      <nav aria-label="Legal"><a href="terms.html">Terms and Conditions</a><a href="privacy.html">Privacy Policy</a></nav>
+    </footer>
+  </section>
+  <section id="inside" hidden>
+    <header class="bar"><button id="back" aria-label="Back">‹</button><h1 id="title"></h1><button id="editGame">Edit</button></header>
+    <div id="view"></div>
+  </section>
+</main>
+<nav id="menu" aria-label="Main" hidden><button id="toGames" data-to="games">Games</button><button id="toPlayers" data-to="players">Players</button><button id="toGroups" data-to="groups">Groups</button><button class="openHelp">Help</button></nav>
+<div id="wait" role="status" hidden></div>
+<div id="note" role="alert" hidden></div>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="bar"><button aria-label="Close">✕</button><h1 id="helpTitle">How it works</h1></div>
+  <h2>Getting started</h2>
+  <ol>
+    <li>Tap <b>Sign in with Google</b>, and tick the box that lets the app use its own sheets.</li>
+    <li>Make a group. That creates a Google Sheet in your Drive.</li>
+    <li>Add your players and the games you want to track.</li>
+    <li>After you play, tap <b>Add a win</b>.</li>
+  </ol>
+  <h2>Sharing with your group</h2>
+  <ol>
+    <li>Tap <b>Groups</b>, then <b>Invite someone to add wins</b>. Type their Google email and send them the link.</li>
+    <li>They open the link, sign in, and pick the shared sheet. They only do that once.</li>
+    <li>To let people look without signing in, turn on <b>Anyone with the link can look</b>.</li>
+  </ol>
+  <p>Anyone you invite can also open and change the sheet itself.</p>
+  <h2>Good to know</h2>
+  <ul>
+    <li>Players don't need a Google account. Only people adding wins do.</li>
+    <li>You can fix things right in the sheet. Put commas between names that share a box, like a tie.</li>
+    <li>If a name in the sheet doesn't match your players, the app asks who it is.</li>
+    <li>Google signs you out after about an hour. Tap <b>Sign in</b> to pick up where you left off.</li>
+    <li>Deleted something by mistake? In the sheet, open <b>File</b>, then <b>Version history</b>.</li>
+  </ul>
+</dialog>
+<dialog id="nameDialog" aria-labelledby="nameTitle">
+  <div class="bar"><button aria-label="Close">✕</button><h1 id="nameTitle"></h1></div>
+  <form id="nameForm"><label for="nameBox">Name</label><input id="nameBox" maxlength="20" autocomplete="off"><button class="gold big">Save</button></form>
+</dialog>
+<dialog id="groupDialog" aria-labelledby="groupTitle">
+  <div class="bar"><button aria-label="Close">✕</button><h1 id="groupTitle">New group</h1></div>
+  <form id="groupForm"><label for="groupName">Group name</label><input id="groupName" maxlength="30" autocomplete="off" placeholder="Like Family Game Night"><label for="yourName">Your name</label><input id="yourName" maxlength="20" autocomplete="nickname"><p style="margin:10px 0 0">This makes a new Google Sheet in your Drive.</p><button class="gold big">Create group</button></form>
+</dialog>
+<dialog id="inviteDialog" aria-labelledby="inviteTitle">
+  <div class="bar"><button aria-label="Close">✕</button><h1 id="inviteTitle">Invite someone</h1></div>
+  <form id="inviteForm"><label for="email">Their Google email</label><input id="email" type="email" maxlength="100" autocomplete="off" inputmode="email"><p style="margin:10px 0 0">Google sends them an email about the sheet. They can add wins here, and open and change the sheet itself.</p><button class="gold big">Invite</button></form>
+</dialog>
+<dialog id="joinDialog" aria-labelledby="joinTitle">
+  <div class="bar"><button aria-label="Close">✕</button><h1 id="joinTitle">Join a group</h1></div>
+  <ol style="margin-top:12px">
+    <li>Ask the group's owner to invite your Google email.</li>
+    <li>Tap the button below and pick the sheet they shared.</li>
+  </ol>
+  <button id="joinPick" class="gold big">Pick the shared sheet</button>
+</dialog>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="sheets.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
