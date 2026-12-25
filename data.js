@@ -1,3 +1,4 @@
+const VERSION = '4, Dec 24, 2026';   // set when publishing
 // Turns the tabs of a group's Google Sheet into games, players and stats. Nothing here talks to Google.
 const Data = (() => {
 const MODES = { one: 'One winner', team: 'Teams', all: 'Together' };
